@@ -1,0 +1,174 @@
+{
+  "info": {
+    "name": "Passport Scraper Dashboard API",
+    "description": "All API endpoints for the Passport Social Media Scraper Dashboard",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000/api",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/health",
+        "description": "Check if the server is running"
+      }
+    },
+    {
+      "name": "Get All Posts",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/posts",
+        "description": "Fetch all passport-related posts (spam filtered by default)"
+      }
+    },
+    {
+      "name": "Filter by Platform",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/posts?platform=Twitter",
+          "query": [{ "key": "platform", "value": "Twitter" }]
+        },
+        "description": "Get only Twitter posts"
+      }
+    },
+    {
+      "name": "Filter by Country",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/posts?country=India",
+          "query": [{ "key": "country", "value": "India" }]
+        }
+      }
+    },
+    {
+      "name": "Filter by Category",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/posts?category=Renewal",
+          "query": [{ "key": "category", "value": "Renewal" }]
+        }
+      }
+    },
+    {
+      "name": "Search Posts",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/posts?search=tatkal",
+          "query": [{ "key": "search", "value": "tatkal" }]
+        },
+        "description": "Search for posts containing 'tatkal'"
+      }
+    },
+    {
+      "name": "Sort by Engagement",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/posts?sortBy=engagement",
+          "query": [{ "key": "sortBy", "value": "engagement" }]
+        }
+      }
+    },
+    {
+      "name": "Multiple Filters Combined",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/posts?platform=Twitter&country=India&sortBy=engagement",
+          "query": [
+            { "key": "platform", "value": "Twitter" },
+            { "key": "country", "value": "India" },
+            { "key": "sortBy", "value": "engagement" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Dashboard Stats",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/posts/stats",
+        "description": "Get aggregate statistics: totals, by platform, sentiment, category"
+      }
+    },
+    {
+      "name": "Get Filter Options",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/posts/filters",
+        "description": "Get all available dropdown options for filters"
+      }
+    },
+    {
+      "name": "Get Single Post",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/posts/1",
+        "description": "Fetch post with ID=1, includes similar post details"
+      }
+    },
+    {
+      "name": "Translate Post to Hindi",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/posts/1/translate",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"targetLang\": \"hi\"\n}"
+        },
+        "description": "Translate post #1 to Hindi"
+      }
+    },
+    {
+      "name": "Translate Post to Spanish",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/posts/2/translate",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"targetLang\": \"es\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Export CSV",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/posts/export/csv",
+        "description": "Download all posts as a CSV file"
+      }
+    },
+    {
+      "name": "Get Supported Languages",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/languages",
+        "description": "List all supported translation languages"
+      }
+    },
+    {
+      "name": "Show Spam Posts",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/posts?showSpam=true",
+          "query": [{ "key": "showSpam", "value": "true" }]
+        },
+        "description": "Include spam/gibberish posts in results"
+      }
+    }
+  ]
+}
